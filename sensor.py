@@ -19,9 +19,9 @@ def laes_temperatur():
     return raa * 200 / 1048576 - 50
 
 def lav_underskrift(tekst):
-    # En simpel underskrift: sha256 af (nøgle + besked). Kun aktuatoren,
-    # der kender NOEGLE, kan regne den samme underskrift ud.
-    return hashlib.sha256(NOEGLE + tekst).digest().hex()
+    k = NOEGLE + bytes(64 - len(NOEGLE))
+    indre = hashlib.sha256(bytes(b ^ 0x36 for b in k) + tekst).digest()
+    return hashlib.sha256(bytes(b ^ 0x5C for b in k) + indre).digest().hex()
 
 taeller = 0
 while True:
