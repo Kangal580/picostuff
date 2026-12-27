@@ -18,7 +18,9 @@ def saet_alarm(til):
     servo.duty_ns(2000000 if til else 1000000)
 
 def lav_underskrift(tekst):
-    return hashlib.sha256(NOEGLE + tekst).digest().hex()
+    k = NOEGLE + bytes(64 - len(NOEGLE))
+    indre = hashlib.sha256(bytes(b ^ 0x36 for b in k) + tekst).digest()
+    return hashlib.sha256(bytes(b ^ 0x5C for b in k) + indre).digest().hex()
 
 sidste_taeller = 0
 
